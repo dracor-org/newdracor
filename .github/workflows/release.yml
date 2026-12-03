@@ -51,8 +51,7 @@ jobs:
           warn-only: yes
 
       - name: Prepare release
-        # TODO: pin to the commit SHA of the first release of the action
-        uses: dracor-org/dracor-release-action@main
+        uses: dracor-org/dracor-release-action@3a42a863ac20f637f90d337ac81cfea9be3ab9e8 # 1.1.0
         with:
           version: ${{ inputs.version }}
           bump: ${{ inputs.bump }}
