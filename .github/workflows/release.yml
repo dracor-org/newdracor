@@ -1,0 +1,60 @@
+name: Release
+
+# Prepares a new release of the corpus: determines the version, checks
+# corpus.xml and CITATION.cff, updates version and release date, commits to
+# main and creates a draft release. See the job summary for how to complete
+# the release, and the README for the overall procedure.
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Version (leave empty to determine automatically)"
+        required: false
+      bump:
+        description: "Version part to increment"
+        type: choice
+        options: [auto, patch, minor, major]
+        default: auto
+      concept-doi:
+        description: "Concept DOI from Zenodo (for the first stable release)"
+        required: false
+      dry-run:
+        description: "Only check and show the planned changes"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    name: Prepare release
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Validate against TEI-All schema
+        uses: dracor-org/dracor-validate-action@1d11bafd619aa2fc7995c0c15622cead1dc5879d # v3.1.1
+        with:
+          files: tei/*.xml
+
+      - name: Validate against DraCor schema
+        uses: dracor-org/dracor-validate-action@1d11bafd619aa2fc7995c0c15622cead1dc5879d # v3.1.1
+        with:
+          files: tei/*.xml
+          schema: dracor
+          unique-ids: tei/*.xml
+          warn-only: yes
+
+      - name: Prepare release
+        # TODO: pin to the commit SHA of the first release of the action
+        uses: dracor-org/dracor-release-action@main
+        with:
+          version: ${{ inputs.version }}
+          bump: ${{ inputs.bump }}
+          concept-doi: ${{ inputs.concept-doi }}
+          dry-run: ${{ inputs.dry-run }}

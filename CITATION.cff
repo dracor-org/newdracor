@@ -20,9 +20,8 @@ authors:
   #   family-names: Lastname
   #   affiliation: Institution
   #   orcid: 'https://orcid.org/0000-0000-0000-0000'
+# The release workflow adds the concept DOI from Zenodo to the identifiers.
 identifiers:
-  # - type: doi
-  #   value: '10.5281/zenodo.0000000'
   - type: url
     value: 'https://github.com/dracor-org/newdracor'
 # repository-code: 'https://github.com/dracor-org/newdracor'
@@ -38,5 +37,4 @@ keywords:
   # - Language or national literature
   # - Period, genre or author
 license: CC0-1.0
-# version: '1.0.0-rc.1'
-# date-released: 'yyyy-mm-dd'
+# version and date-released are set by the release workflow
