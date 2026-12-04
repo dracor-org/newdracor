@@ -9,7 +9,7 @@
       <idno>new</idno>
       <ref type="repo" target="https://github.com/dracor-org/newdracor"/>
       <availability>
-        <licence target="https://creativecommons.org/share-your-work/public-domain/cc0/">
+        <licence target="https://creativecommons.org/publicdomain/zero/1.0/">
           CC0
         </licence>
       </availability>
