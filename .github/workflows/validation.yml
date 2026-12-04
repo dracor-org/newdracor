@@ -41,13 +41,6 @@ jobs:
         if: github.event_name == 'workflow_dispatch'
         run: echo 'files=tei/*.xml' >> $GITHUB_OUTPUT
 
-      - name: Validate against TEI-All schema
-        uses: dracor-org/dracor-validate-action@1d11bafd619aa2fc7995c0c15622cead1dc5879d # v3.1.1
-        with:
-          files: |
-            ${{ steps.changed-tei-files.outputs.all_changed_files }}
-            ${{ steps.all-tei-files.outputs.files }}
-
       - name: Validate against DraCor schema
         uses: dracor-org/dracor-validate-action@1d11bafd619aa2fc7995c0c15622cead1dc5879d # v3.1.1
         with:
@@ -56,4 +49,3 @@ jobs:
             ${{ steps.all-tei-files.outputs.files }}
           schema: dracor
           unique-ids: tei/*.xml
-          warn-only: yes
