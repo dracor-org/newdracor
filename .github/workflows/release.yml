@@ -19,6 +19,11 @@ on:
       concept-doi:
         description: "Concept DOI from Zenodo (for the first stable release)"
         required: false
+      license:
+        description: "Licence to add where it is missing"
+        type: choice
+        options: [none, CC0-1.0, CC-BY-4.0, CC-BY-SA-4.0, CC-BY-NC-4.0, CC-BY-NC-SA-4.0]
+        default: none
       dry-run:
         description: "Only check and show the planned changes"
         type: boolean
@@ -51,9 +56,10 @@ jobs:
           warn-only: yes
 
       - name: Prepare release
-        uses: dracor-org/dracor-release-action@3a42a863ac20f637f90d337ac81cfea9be3ab9e8 # 1.1.0
+        uses: dracor-org/dracor-release-action@67e4b48bd8c8a72a29a8e80cf37f0b6f519ae2bd # 1.2.0
         with:
           version: ${{ inputs.version }}
           bump: ${{ inputs.bump }}
           concept-doi: ${{ inputs.concept-doi }}
+          license: ${{ inputs.license }}
           dry-run: ${{ inputs.dry-run }}
