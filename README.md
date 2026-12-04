@@ -34,6 +34,11 @@ each release increments the minor version (1.1.0, 1.2.0, …). Choose a *bump*
 or enter a *version* to override this. A manual version must directly follow
 the latest release.
 
+If the corpus has no licence yet, choose one as *license*. The workflow adds
+it where it is missing: a LICENSE file with the legal code, the licence in
+corpus.xml and the license in CITATION.cff. It never changes a licence that is
+already declared.
+
 The first release is done in two steps, so that the concept DOI from Zenodo
 can be included in the first stable release:
 
