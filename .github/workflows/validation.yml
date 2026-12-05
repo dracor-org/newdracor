@@ -49,3 +49,25 @@ jobs:
             ${{ steps.all-tei-files.outputs.files }}
           schema: dracor
           unique-ids: tei/*.xml
+
+      # A manual run validates all files, so it remembers a successful
+      # validation in the Actions cache. release.yml then skips validating the
+      # same files again. release.yml and validation.yml must use the same
+      # key; increase v1 when the validation options change.
+      - name: Compute validation key
+        id: tei
+        if: github.event_name == 'workflow_dispatch'
+        run: |
+          sha=$(grep -E -o -m1 'dracor-validate-action@[0-9a-f]{40}' .github/workflows/validation.yml | cut -d@ -f2)
+          echo "key=tei-valid-v1-$sha-${{ hashFiles('tei/*.xml') }}" >> "$GITHUB_OUTPUT"
+
+      - name: Remember successful validation
+        if: github.event_name == 'workflow_dispatch'
+        run: touch "$RUNNER_TEMP/tei-validated"
+
+      - name: Save validation marker
+        if: github.event_name == 'workflow_dispatch'
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          key: ${{ steps.tei.outputs.key }}
+          path: ${{ runner.temp }}/tei-validated

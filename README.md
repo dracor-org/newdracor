@@ -27,7 +27,9 @@ validates the TEI files, determines the version, checks
 [corpus.xml](corpus.xml) and [CITATION.cff](CITATION.cff) for consistency,
 sets `version` and `date-released` in CITATION.cff, commits to `main` and
 creates a draft release. The job summary explains how to complete the
-release. Run it with *dry-run* first to see what would happen.
+release. Run it with *dry-run* first to see what would happen. Validation is
+skipped if the same TEI files have already been validated by an earlier
+release run or a manual run of the Validate TEI documents workflow.
 
 Versions follow [SemVer](https://semver.org) without a `v` prefix. By default
 each release increments the minor version (1.1.0, 1.2.0, …). Choose a *bump*
