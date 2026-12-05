@@ -59,14 +59,26 @@ jobs:
         if: github.event_name == 'workflow_dispatch'
         run: |
           sha=$(grep -E -o -m1 'dracor-validate-action@[0-9a-f]{40}' .github/workflows/validation.yml | cut -d@ -f2)
-          echo "key=tei-valid-v1-$sha-${{ hashFiles('tei/*.xml') }}" >> "$GITHUB_OUTPUT"
+          test -n "$sha" || { echo "::error::dracor-validate-action SHA not found"; exit 1; }
+          # hashFiles only covers the contents, so add the file names
+          names=$(printf '%s\n' tei/*.xml | sha256sum | cut -c1-16)
+          echo "key=tei-valid-v1-$sha-$names-${{ hashFiles('tei/*.xml') }}" >> "$GITHUB_OUTPUT"
+
+      - name: Check for previous validation
+        id: validated
+        if: github.event_name == 'workflow_dispatch'
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          key: ${{ steps.tei.outputs.key }}
+          path: ${{ runner.temp }}/tei-validated
+          lookup-only: true
 
       - name: Remember successful validation
-        if: github.event_name == 'workflow_dispatch'
+        if: github.event_name == 'workflow_dispatch' && steps.validated.outputs.cache-hit != 'true'
         run: touch "$RUNNER_TEMP/tei-validated"
 
       - name: Save validation marker
-        if: github.event_name == 'workflow_dispatch'
+        if: github.event_name == 'workflow_dispatch' && steps.validated.outputs.cache-hit != 'true'
         uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           key: ${{ steps.tei.outputs.key }}

@@ -50,7 +50,10 @@ jobs:
         id: tei
         run: |
           sha=$(grep -E -o -m1 'dracor-validate-action@[0-9a-f]{40}' .github/workflows/release.yml | cut -d@ -f2)
-          echo "key=tei-valid-v1-$sha-${{ hashFiles('tei/*.xml') }}" >> "$GITHUB_OUTPUT"
+          test -n "$sha" || { echo "::error::dracor-validate-action SHA not found"; exit 1; }
+          # hashFiles only covers the contents, so add the file names
+          names=$(printf '%s\n' tei/*.xml | sha256sum | cut -c1-16)
+          echo "key=tei-valid-v1-$sha-$names-${{ hashFiles('tei/*.xml') }}" >> "$GITHUB_OUTPUT"
 
       - name: Check for previous validation
         id: validated
@@ -62,7 +65,7 @@ jobs:
 
       - name: Skip validation
         if: steps.validated.outputs.cache-hit == 'true'
-        run: echo "The TEI files have already been validated, skipping validation."
+        run: echo "::notice::TEI files already validated (${{ steps.tei.outputs.key }}), skipping validation."
 
       - name: Validate against DraCor schema
         if: steps.validated.outputs.cache-hit != 'true'
