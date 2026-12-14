@@ -42,7 +42,7 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
-      # Validation only depends on the TEI files and the version of
+      # Validation only depends on the TEI files, corpus.xml and the version of
       # dracor-validate-action, so a successful validation of all files is
       # remembered in the Actions cache. release.yml and validation.yml must
       # use the same key; increase v1 when the validation options change.
@@ -53,7 +53,7 @@ jobs:
           test -n "$sha" || { echo "::error::dracor-validate-action SHA not found"; exit 1; }
           # hashFiles only covers the contents, so add the file names
           names=$(printf '%s\n' tei/*.xml | sha256sum | cut -c1-16)
-          echo "key=tei-valid-v1-$sha-$names-${{ hashFiles('tei/*.xml') }}" >> "$GITHUB_OUTPUT"
+          echo "key=tei-valid-v2-$sha-$names-${{ hashFiles('tei/*.xml', 'corpus.xml') }}" >> "$GITHUB_OUTPUT"
 
       - name: Check for previous validation
         id: validated
@@ -71,7 +71,9 @@ jobs:
         if: steps.validated.outputs.cache-hit != 'true'
         uses: dracor-org/dracor-validate-action@1d11bafd619aa2fc7995c0c15622cead1dc5879d # v3.1.1
         with:
-          files: tei/*.xml
+          files: |
+            tei/*.xml
+            corpus.xml
           schema: dracor
           unique-ids: tei/*.xml
 
