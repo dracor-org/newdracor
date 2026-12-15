@@ -42,10 +42,10 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
-          # Validation only depends on the TEI files, corpus.xml and the version of
+      # Validation only depends on the TEI files, corpus.xml and the version of
       # dracor-validate-action, so a successful validation of all files is
       # remembered in the Actions cache. release.yml and validation.yml must
-      # use the same key; increase v1 when the validation options change.
+      # use the same key; increase vN when the validation options change.
       - name: Compute validation key
         id: tei
         run: |

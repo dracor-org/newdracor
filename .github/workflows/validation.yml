@@ -56,7 +56,7 @@ jobs:
       # A manual run validates all files, so it remembers a successful
       # validation in the Actions cache. release.yml then skips validating the
       # same files again. release.yml and validation.yml must use the same
-      # key; increase v1 when the validation options change.
+      # key; increase vN when the validation options change.
       - name: Compute validation key
         id: tei
         if: github.event_name == 'workflow_dispatch'
